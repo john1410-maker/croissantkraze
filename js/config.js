@@ -16,7 +16,7 @@ const BIZ = {
   whatsapp: "60109345170",
   whatsappDisplay: "+60 10-934 5170", // how the number is shown on the page
 
-  area: "Universiti Malaya, Kuala Lumpur", // [INSERT CAMPUS / AREA]
+  area: "Universiti Malaysia Sabah, Sabah", // [INSERT CAMPUS / AREA]
   hours: "Mon – Sat · 9:00 AM – 8:00 PM",  // [INSERT OPERATING HOURS]
   payment: "DuitNow QR or cash on delivery", // [INSERT PAYMENT METHOD]
 
