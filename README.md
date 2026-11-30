@@ -22,11 +22,11 @@ images/             Put your own photos here
 
 ## 1. Your WhatsApp number
 
-This is already set to **+60 10-934 5170** (your number `010-934 5170` → `60109345170`). To change it, open `js/config.js`:
+This is already set to placeholder phone number. To change it, open `js/config.js`:
 
 ```js
-whatsapp: "60109345170",          // 010-934 5170 → 60 + 10-934 5170, no leading 0
-whatsappDisplay: "+60 10-934 5170" // how the number is printed on the page
+  whatsapp: "601093XXXXX",          // 010-934 XXXX → 60 + 10-934 XXXX, no leading 0
+whatsappDisplay: "+60 10-934 XXXX" // how the number is printed on the page
 ```
 
 - Use **digits only**, including the country code and **without** the leading `0`.
@@ -121,7 +121,7 @@ Built for APK · [INSERT YOUR NAME] · Prices & schedule may change.
 
 | Placeholder | File / field |
 | --- | --- |
-| ~~`[INSERT PHONE NUMBER]`~~ ✅ set to +60 10-934 5170 | `js/config.js` → `whatsapp`, `whatsappDisplay` |
+| ~~`[INSERT PHONE NUMBER]`~~ ✅ set to +60 10-934 XXXX | `js/config.js` → `whatsapp`, `whatsappDisplay` |
 | `[INSERT PRICE]` | `js/config.js` → `menu[].price` |
 | ~~`[INSERT PHOTO PATH]`~~ ✅ four real photos included | `js/config.js` → `menu[].photo` |
 | `[INSERT DELIVERY DAYS]` | `js/config.js` → `delivery.days` |
@@ -143,7 +143,7 @@ Sample values to double-check before submitting: campus name, operating hours, p
 1. Customers choose flavours with the **+ / −** steppers (or “Add to order” on a menu card).
 2. The summary updates the subtotal, delivery fee, free-delivery progress and total instantly.
 3. The form collects name, WhatsApp number, drop-off point, address/meeting details, delivery day, time slot and notes.
-4. **Send order on WhatsApp** validates the form, then opens a chat with **your number (+60 10-934 5170)** containing a fully formatted order (items, quantities, totals, customer details). On a phone the WhatsApp app opens; on a laptop WhatsApp Web opens in a new tab. The customer just taps **Send**.
+4. **Send order on WhatsApp** validates the form, then opens a chat with **your number (+60 10-934 XXXX)** containing a fully formatted order (items, quantities, totals, customer details). On a phone the WhatsApp app opens; on a laptop WhatsApp Web opens in a new tab. The customer just taps **Send**.
 5. **Copy order summary** copies the same message for manual sending.
 
 Orders arrive in your WhatsApp inbox — they are not stored on the website. Reply there to confirm payment and the drop-off time.
@@ -163,7 +163,7 @@ To test it without picking up a real order, use a friend's phone or add your own
 
 ## Test checklist before your presentation
 
-- [ ] WhatsApp number correct — a test order from a **phone** opens the app, and from a **laptop** opens WhatsApp Web, both addressed to +60 10-934 5170.
+- [ ] WhatsApp number correct — a test order from a **phone** opens the app, and from a **laptop** opens WhatsApp Web, both addressed to +60 10-934 XXXX.
 - [ ] All three prices match your real menu.
 - [ ] Delivery days, cutoff, slots and zones are correct on a phone.
 - [ ] Placed a test order on mobile and laptop; totals and message look right.
