@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Croissant Kraze — Freshly Baked Croissants, Delivered</title>
+  <meta name="description" content="Croissant Kraze bakes golden, flaky croissants with sweet and savoury fillings in small batches, then delivers them to your campus. Order Big Mac, White Biscoff and Chocolate croissants on WhatsApp.">
+  <meta name="theme-color" content="#3b2417">
+
+  <!-- Social preview (replace the image URL with your own photo before sharing) -->
+  <meta property="og:title" content="Croissant Kraze — Freshly Baked Croissants">
+  <meta property="og:description" content="Small-batch croissants, big flavours. Baked fresh and delivered to campus.">
+  <meta property="og:type" content="website">
+
+  <!-- Croissant favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A5%90%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts: Fraunces (display) + Plus Jakarta Sans (body). Falls back gracefully offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================================
+       SVG ICON SPRITE — reusable icons (croissant, WhatsApp, flavours,
+       location, clock, etc.). Keep this block near the top of <body>.
+       ===================================================================== -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <!-- Croissant outline based on the Lucide icon set (ISC licence). -->
+    <symbol id="i-croissant" viewBox="0 0 24 24">
+      <path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487"/>
+      <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132"/>
+      <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42"/>
+      <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14"/>
+      <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676"/>
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35" fill="currentColor" stroke="none"/>
+      <path d="M12.05 2C6.5 2 1.99 6.5 1.99 12.06c0 1.78.47 3.44 1.28 4.89L1.5 22.5l5.68-1.74a10.03 10.03 0 0 0 4.87 1.24h.01c5.54 0 10.05-4.5 10.05-10.06A10 10 0 0 0 12.05 2Zm0 18.3h-.01a8.34 8.34 0 0 1-4.24-1.16l-.3-.18-3.15.97.94-3.07-.2-.32a8.3 8.3 0 0 1-1.28-4.44 8.35 8.35 0 0 1 8.35-8.35 8.3 8.3 0 0 1 5.9 2.45 8.28 8.28 0 0 1 2.44 5.9 8.36 8.36 0 0 1-8.35 8.35Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24">
+      <path d="M4 10.4C4 6.9 7.6 4 12 4s8 2.9 8 6.4H4Z"/>
+      <path d="M3.4 13.4h17.2M4.2 16.4h15.6c0 2.1-1.7 3.6-3.7 3.6H7.9c-2 0-3.7-1.5-3.7-3.6Z"/>
+      <path d="M8.2 7.6h.01M12 6.6h.01M15.8 7.6h.01" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"/>
+      <circle cx="9" cy="9.6" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="14.6" cy="8.4" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="15.4" cy="14" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="9.4" cy="15" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="12.2" cy="11.8" r=".8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-choc" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="2.6"/>
+      <path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/>
+      <circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"/>
+      <path d="M12 7.4V12l3.2 1.9"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+      <path d="M3.5 9.6h17M8 3.5v3M16 3.5v3"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M3 6.5h10.5v10H3zM13.5 10h3.8l3.2 3.1v3.4h-7M7 20.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM17.2 20.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 5 5 10-11"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/>
+      <path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5c.8 4.8 2.9 6.9 7.7 7.7-4.8.8-6.9 2.9-7.7 7.7-.8-4.8-2.9-6.9-7.7-7.7 4.8-.8 6.9-2.9 7.7-7.7Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.8"/>
+      <path d="M12 11v5.2M12 7.8h.01"/>
+    </symbol>
+  </svg>
+
+  <!-- =====================================================================
+       ANNOUNCEMENT BAR — next delivery date is filled in automatically
+       by js/main.js from the delivery settings in js/config.js
+       ===================================================================== -->
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <span class="announcement__dot" aria-hidden="true"></span>
+      <span class="announcement__text">
+        <strong>Next delivery:</strong>
+        <span id="announcement-date">Wednesday, 3 December</span>
+        &middot; order by
+        <span id="announcement-cutoff">Tuesday, 6:00 PM</span>
+      </span>
+      <a class="announcement__link" href="#order">Order now <svg class="icon"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER / NAVIGATION
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-croissant"></use></svg></span>
+        <span class="brand-text">
+          <strong>Croissant Kraze</strong>
+          <small>Freshly baked &middot; student-run</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#how">How it works</a>
+        <a href="#order">Order</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--primary nav-cta" href="#order">Order now</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <svg class="icon icon--menu"><use href="#i-menu"></use></svg>
+        <svg class="icon icon--close"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <p class="eyebrow">Small-batch bakery &middot; <span data-biz="area">Universiti Malaya, Kuala Lumpur</span></p>
+          <h1 class="hero__title">Croissant <span>Kraze</span></h1>
+          <p class="hero__lead">Golden, flaky croissants with big, bold fillings — baked fresh in small batches and delivered straight to your campus.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#menu">See the menu <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn--ghost" href="#contact">
+              <svg class="icon icon--fill"><use href="#i-whatsapp"></use></svg> Ask us anything
+            </a>
+          </div>
+
+          <ul class="hero__points">
+            <li><svg class="icon"><use href="#i-check"></use></svg> Baked to order</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Sweet &amp; savoury</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Campus drop-off</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__photo-frame">
+            <!-- Real photo: images/hero-croissants.jpg (Pexels, free to use).
+                 To swap it, replace the file or change the src below. -->
+            <span class="hero__photo-fallback" aria-hidden="true">
+              <svg class="icon"><use href="#i-croissant"></use></svg>
+            </span>
+            <img class="hero__photo"
+                 src="images/hero-croissants.jpg"
+                 alt="Rows of golden, flaky croissants fresh from the bakery oven"
+                 width="2000" height="1333" fetchpriority="high" decoding="async">
+            <span class="hero__stamp" aria-hidden="true">Baked<br>fresh<br><b>daily</b></span>
+          </div>
+
+          <div class="float-card float-card--a">
+            <span class="float-card__icon"><svg class="icon"><use href="#i-burger"></use></svg></span>
+            <span><strong>3 signature flavours</strong><small>Sweet &amp; savoury</small></span>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__icon float-card__icon--wa"><svg class="icon"><use href="#i-truck"></use></svg></span>
+            <span><strong>Campus delivery</strong><small data-biz="daysShort">Wed &amp; Sat drops</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- scrolling flavour strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Freshly baked</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Buttery layers</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Sweet &amp; savoury</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Campus delivery</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Made to order</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Small batches</span><svg class="icon"><use href="#i-spark"></use></svg>
+        </div>
+        <div class="marquee__group">
+          <span>Freshly baked</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Buttery layers</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Sweet &amp; savoury</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Campus delivery</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Made to order</span><svg class="icon"><use href="#i-spark"></use></svg>
+          <span>Small batches</span><svg class="icon"><use href="#i-spark"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         MENU — cards are generated from js/config.js so prices live in one place
+         =================================================================== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The menu</p>
+          <h2>Meet your next <em>craving</em>.</h2>
+          <p>Three signature flavours, hand-filled and baked to order. Mix and match — every box is built by you.</p>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- js/main.js renders the three flavour cards here -->
+        </div>
+
+        <p class="menu-note">All prices are in Malaysian Ringgit (RM). Contains wheat, dairy and eggs — message us about allergies before ordering.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DELIVERY SCHEDULE — live status, countdown and drop-off zones
+         =================================================================== -->
+    <section class="section section--delivery" id="delivery">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Delivery schedule</p>
+          <h2>Know exactly when your box arrives.</h2>
+          <p>We bake in batches on delivery days. Order before the cutoff and we'll bring your croissants to a campus drop-off near you.</p>
+        </div>
+
+        <div class="delivery-panel">
+          <div class="ticket reveal">
+            <div class="ticket__top">
+              <span class="status" id="status-pill">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="delivery-status-label">Taking orders</span>
+              </span>
+              <span class="ticket__note">Small-batch drop</span>
+            </div>
+
+            <p class="ticket__label">Next delivery</p>
+            <p class="ticket__date" id="next-delivery-long">Wednesday, 3 December</p>
+            <p class="ticket__cutoff">
+              <svg class="icon"><use href="#i-clock"></use></svg>
+              <span>Order by <strong id="cutoff-text">Tuesday, 6:00 PM</strong></span>
+            </p>
+
+            <div class="countdown" id="countdown" aria-label="Time left to order">
+              <div class="countdown__box"><strong id="cd-days">01</strong><span>days</span></div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__box"><strong id="cd-hours">08</strong><span>hours</span></div>
+              <span class="countdown__sep" aria-hidden="true">:</span>
+              <div class="countdown__box"><strong id="cd-mins">45</strong><span>mins</span></div>
+            </div>
+
+            <a class="btn btn--primary btn--block" href="#order">Order for this drop <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <p class="ticket__fine">
+              Delivery fee <span id="ticket-fee">RM 2.00</span> &middot; free over <span id="ticket-free">RM 25.00</span>
+            </p>
+          </div>
+
+          <div class="delivery-info reveal">
+            <h3>The delivery details</h3>
+            <div class="delivery-list">
+              <div class="delivery-list__row">
+                <span class="delivery-list__icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+                <div>
+                  <strong>Delivery days</strong>
+                  <span id="delivery-days-text">Every Wednesday &amp; Saturday</span>
+                </div>
+              </div>
+              <div class="delivery-list__row">
+                <span class="delivery-list__icon"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                <div>
+                  <strong>Order cutoff</strong>
+                  <span id="cutoff-detail-text">6:00 PM the day before delivery</span>
+                </div>
+              </div>
+              <div class="delivery-list__row">
+                <span class="delivery-list__icon"><svg class="icon"><use href="#i-truck"></use></svg></span>
+                <div>
+                  <strong>Time slots</strong>
+                  <span id="slots-text">11:00 AM – 1:00 PM &middot; 2:00 PM – 4:00 PM &middot; 5:00 PM – 7:00 PM</span>
+                </div>
+              </div>
+              <div class="delivery-list__row">
+                <span class="delivery-list__icon"><svg class="icon"><use href="#i-pin"></use></svg></span>
+                <div>
+                  <strong>Delivery zone</strong>
+                  <span data-biz="area">Universiti Malaya, Kuala Lumpur</span>
+                </div>
+              </div>
+            </div>
+
+            <h4 class="zones__title">Campus drop-off points</h4>
+            <div class="zones" id="zones"><!-- rendered from js/config.js --></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HOW IT WORKS
+         =================================================================== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From oven to your hands.</h2>
+          <p>No apps, no complicated checkout. Three steps and your croissants are in the batch.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">1</span>
+            <svg class="icon"><use href="#i-croissant"></use></svg>
+            <h3>Pick your flavours</h3>
+            <p>Mix sweet and savoury in one box. There's no minimum per flavour — one of each is perfectly fine.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">2</span>
+            <svg class="icon icon--fill"><use href="#i-whatsapp"></use></svg>
+            <h3>Send your order</h3>
+            <p>Fill in the order form and tap WhatsApp. We reply to confirm your slot and share payment details.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">3</span>
+            <svg class="icon"><use href="#i-truck"></use></svg>
+            <h3>We bake &amp; deliver</h3>
+            <p>Your croissants are baked on delivery day and brought to your chosen campus drop-off point.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ORDER — the order form + live summary. The "Send" button opens
+         WhatsApp with the full order message pre-filled.
+         =================================================================== -->
+    <section class="section section--order" id="order">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Order</p>
+          <h2>Build your box.</h2>
+          <p>Pick your flavours, tell us where to meet you, then send the order to our WhatsApp. We'll confirm within a few hours.</p>
+        </div>
+
+        <div class="order-grid">
+          <form class="order-form" id="order-form" novalidate>
+            <!-- Step 1: flavours -->
+            <div class="card reveal">
+              <h3><span class="step-num" aria-hidden="true">1</span> Pick your flavours</h3>
+              <p class="form-hint">Tap + to add a croissant. You can change quantities any time before sending.</p>
+              <div class="order-items" id="order-items"><!-- rendered from config --></div>
+              <p class="field-error" id="items-error" role="alert" hidden>Choose at least one croissant to continue.</p>
+            </div>
+
+            <!-- Step 2: customer details -->
+            <div class="card reveal">
+              <h3><span class="step-num" aria-hidden="true">2</span> Your details</h3>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Aisyah Rahman" aria-describedby="err-name">
+                  <p class="field-error" id="err-name" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-345 6789" aria-describedby="err-phone">
+                  <p class="field-error" id="err-phone" hidden></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="zone">Delivery drop-off point <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="zone" name="zone" aria-describedby="err-zone">
+                    <option value="">Choose a campus drop-off point</option>
+                    <!-- options rendered from config -->
+                  </select>
+                  <p class="field-error" id="err-zone" hidden></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="address">Address / meeting details <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="e.g. Block C, room 12 — meet at the lobby" aria-describedby="err-address">
+                  <p class="field-error" id="err-address" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="delivery-date">Delivery day <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="delivery-date" name="deliveryDate" aria-describedby="err-date">
+                    <option value="">Choose a delivery day</option>
+                    <!-- options rendered from config -->
+                  </select>
+                  <p class="field-error" id="err-date" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="delivery-slot">Preferred time slot <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="delivery-slot" name="deliverySlot" aria-describedby="err-slot">
+                    <option value="">Choose a time slot</option>
+                    <!-- options rendered from config -->
+                  </select>
+                  <p class="field-error" id="err-slot" hidden></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="notes">Notes for the baker <span class="form-hint">(optional)</span></label>
+                  <textarea class="textarea" id="notes" name="notes" rows="3" placeholder="Allergies, extra napkins, a birthday note — anything we should know."></textarea>
+                </div>
+              </div>
+
+              <p class="form-note">
+                <svg class="icon"><use href="#i-info"></use></svg>
+                <span>Payment is arranged on WhatsApp after we confirm your order — <span data-biz="payment">DuitNow QR or cash on delivery</span>. No card details are collected here.</span>
+              </p>
+            </div>
+          </form>
+
+          <!-- Live order summary -->
+          <aside class="order-summary reveal" aria-label="Order summary">
+            <div class="order-summary__head">
+              <h3>Your box</h3>
+              <span class="order-summary__count" id="summary-count">0 items</span>
+            </div>
+
+            <ul class="summary-list" id="summary-list">
+              <li class="summary-empty">
+                <svg class="icon"><use href="#i-croissant"></use></svg>
+                Your box is empty. Add a croissant to see the total.
+              </li>
+            </ul>
+
+            <div class="free-progress" id="free-progress" hidden>
+              <p id="free-progress-text">Add RM 25.00 more for free delivery</p>
+              <div class="free-progress__bar"><span class="free-progress__fill" id="free-progress-fill"></span></div>
+            </div>
+
+            <dl class="summary-totals">
+              <div><dt>Subtotal</dt><dd id="subtotal">RM 0.00</dd></div>
+              <div><dt>Delivery</dt><dd id="delivery-fee">—</dd></div>
+              <div class="summary-totals__total"><dt>Total</dt><dd id="total">RM 0.00</dd></div>
+            </dl>
+
+            <button class="btn btn--wa btn--block" type="submit" id="send-order" form="order-form">
+              <svg class="icon icon--fill"><use href="#i-whatsapp"></use></svg> Send order on WhatsApp
+            </button>
+            <button class="btn btn--ghost btn--block btn--sm" type="button" id="copy-order">
+              <svg class="icon"><use href="#i-copy"></use></svg> Copy order summary
+            </button>
+
+            <p class="summary-note">No online payment needed. We'll confirm your order and arrange <span data-biz="payment">DuitNow QR or cash on delivery</span> on WhatsApp.</p>
+            <p class="summary-note" id="order-status" role="status" hidden></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ
+         =================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Good to know</p>
+          <h2>Questions, answered.</h2>
+        </div>
+
+        <div class="faq reveal">
+          <details class="faq-item">
+            <summary>How do I place an order?</summary>
+            <p>Use the order form above: pick your flavours, add your details and tap “Send order on WhatsApp”. The message is written for you — just hit send. We'll reply to confirm your slot and payment.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When do you bake and deliver?</summary>
+            <p>We deliver on <span data-biz="daysLong">Wednesdays and Saturdays</span>. Orders close at <span data-biz="cutoff">6:00 PM the day before delivery</span>. The delivery section above always shows the next available drop and how long is left to order.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I choose a different time or place?</summary>
+            <p>Message us on WhatsApp before ordering. If we can fit it into the route, we will — extra stops depend on the day's batch size.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you take bulk or event orders?</summary>
+            <p>Yes! For boxes of 10 or more, or for events, please message us at least three days ahead so we can plan the bake. We'll send a custom quote.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What about allergies?</summary>
+            <p>Our croissants contain wheat, dairy and eggs. They're baked in a kitchen that also handles nuts and soy, so we can't guarantee zero cross-contact. Tell us about allergies in the order notes and we'll advise.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT — direct WhatsApp CTA
+         =================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__copy">
+            <p class="eyebrow">Contact</p>
+            <h2>Ask us anything.</h2>
+            <p>Custom box, bulk order, allergy question, or just want to know what's coming out of the oven? Message us — a real human (the baker) replies.</p>
+            <div class="contact-card__hours">
+              <span><svg class="icon"><use href="#i-clock"></use></svg> <span data-biz="hours">Mon – Sat · 9:00 AM – 8:00 PM</span></span>
+              <span><svg class="icon"><use href="#i-pin"></use></svg> <span data-biz="area">Universiti Malaya, Kuala Lumpur</span></span>
+            </div>
+          </div>
+
+          <div class="contact-card__cta">
+            <a class="btn btn--wa btn--block" href="https://wa.me/60109345170?text=Hi%20Croissant%20Kraze!%20I%20have%20a%20question." data-wa-link data-wa-text="Hi Croissant Kraze! I have a question." target="_blank" rel="noopener">
+              <svg class="icon icon--fill"><use href="#i-whatsapp"></use></svg> Ask us on WhatsApp
+            </a>
+            <a class="btn btn--dark btn--block" href="#order">Build an order</a>
+            <p class="contact-card__phone" data-biz="whatsappDisplay">+60 10-934 5170</p>
+            <p class="contact-card__cta-note">Usual reply time: within 2 hours during opening hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-croissant"></use></svg></span>
+            <span class="brand-text">
+              <strong>Croissant Kraze</strong>
+              <small>Freshly baked &middot; student-run</small>
+            </span>
+          </a>
+          <p>Small-batch croissants with big flavours, baked to order and delivered around campus. Made with butter, patience and a little chaos.</p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#menu">Menu &amp; flavours</a>
+            <a href="#delivery">Delivery schedule</a>
+            <a href="#order">Order form</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3>Say hello</h3>
+          <div class="footer-contact">
+            <span>
+              <svg class="icon"><use href="#i-whatsapp"></use></svg>
+              <a href="https://wa.me/60109345170?text=Hi%20Croissant%20Kraze!%20I%20have%20a%20question." data-wa-link data-wa-text="Hi Croissant Kraze! I have a question." target="_blank" rel="noopener"><span data-biz="whatsappDisplay">+60 10-934 5170</span></a>
+            </span>
+            <span><svg class="icon"><use href="#i-pin"></use></svg> <span data-biz="area">Universiti Malaya, Kuala Lumpur</span></span>
+            <span><svg class="icon"><use href="#i-clock"></use></svg> <span data-biz="hours">Mon – Sat · 9:00 AM – 8:00 PM</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Croissant Kraze. All rights reserved.</p>
+        <p>Built for APK &middot; [INSERT YOUR NAME] &middot; Prices &amp; schedule may change.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (always visible) -->
+  <a class="wa-float" href="https://wa.me/60109345170?text=Hi%20Croissant%20Kraze!%20I%20have%20a%20question." data-wa-link data-wa-text="Hi Croissant Kraze! I have a question." target="_blank" rel="noopener" aria-label="Chat with Croissant Kraze on WhatsApp">
+    <svg class="icon icon--fill"><use href="#i-whatsapp"></use></svg>
+    <span class="wa-float__label">Chat with us</span>
+  </a>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
